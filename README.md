@@ -28,11 +28,8 @@ php artisan make:crud Post title:string body:text published:boolean
 
 ## التثبيت
 
-الباكدج مش على Packagist، فبتضيف الريبو الأول وبعدها تثبّتها:
-
 ```bash
-composer config repositories.crud-kit vcs https://github.com/0x15b3f/laravel-crud-kit
-composer require 0x15b3f/laravel-crud-kit:^1.0
+composer require 0x15b3f/laravel-crud-kit
 ```
 
 لارافيل بيسجّل الـ Service Provider لوحده (auto-discovery)، وأمر `php artisan make:crud` هيبقى جاهز على طول من غير أي خطوة إضافية.
@@ -187,11 +184,8 @@ php artisan make:crud Post title:string body:text published:boolean
 
 ## Installation
 
-The package is not on Packagist yet, so point Composer at the repository first:
-
 ```bash
-composer config repositories.crud-kit vcs https://github.com/0x15b3f/laravel-crud-kit
-composer require 0x15b3f/laravel-crud-kit:^1.0
+composer require 0x15b3f/laravel-crud-kit
 ```
 
 Laravel's package auto-discovery registers `CrudKit\CrudKitServiceProvider`, so `php artisan make:crud` is available immediately.
