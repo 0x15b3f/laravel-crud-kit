@@ -1,0 +1,42 @@
+{
+    "name": "0x15b3f/laravel-crud-kit",
+    "description": "One Artisan command that scaffolds a complete Laravel CRUD module: migration, model, resource controller, form request, Arabic RTL Blade views and routes.",
+    "keywords": [
+        "laravel",
+        "crud",
+        "generator",
+        "scaffold",
+        "blade",
+        "arabic",
+        "rtl",
+        "admin"
+    ],
+    "license": "MIT",
+    "type": "library",
+    "require": {
+        "php": "^8.2",
+        "illuminate/support": "^12.0|^13.0",
+        "illuminate/console": "^12.0|^13.0",
+        "illuminate/filesystem": "^12.0|^13.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "CrudKit\\": "src/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "CrudKit\\CrudKitServiceProvider"
+            ]
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true,
+    "authors": [
+        {
+            "name": "Ismail Mohamed",
+            "homepage": "https://github.com/0x15b3f"
+        }
+    ]
+}

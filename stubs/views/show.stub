@@ -1,0 +1,34 @@
+@extends('[[layout]]')
+
+@section('title', 'عرض [[singularLabel]]')
+
+@section('content')
+    <div class="mx-auto max-w-3xl">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+                <h1 class="text-2xl font-extrabold text-slate-900">[[singularLabel]] #{{ $[[modelVariable]]->getKey() }}</h1>
+                <p class="mt-1 text-xs text-slate-400">تم الإنشاء <span dir="ltr" class="inline-block">{{ $[[modelVariable]]->created_at?->format('Y-m-d H:i') }}</span></p>
+            </div>
+            <div class="flex items-center gap-2">
+                <a href="{{ route('[[routeName]].index') }}"
+                   class="rounded-lg border border-slate-300 px-4 py-2 text-sm font-bold text-slate-600 transition hover:bg-slate-50">رجوع</a>
+                <a href="{{ route('[[routeName]].edit', $[[modelVariable]]) }}"
+                   class="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-bold text-white shadow-sm transition hover:bg-indigo-500">تعديل</a>
+            </div>
+        </div>
+
+        <div class="mt-6 divide-y divide-slate-100 rounded-2xl border border-slate-200 bg-white px-6 shadow-sm">
+[[[showRows]]]
+        </div>
+
+        <form method="POST" action="{{ route('[[routeName]].destroy', $[[modelVariable]]) }}"
+              onsubmit="return confirm('هل تريد حذف هذا السجل نهائيًا؟')" class="mt-4">
+            @csrf
+            @method('DELETE')
+            <button type="submit"
+                    class="rounded-lg border border-rose-200 bg-rose-50 px-4 py-2 text-sm font-bold text-rose-700 transition hover:bg-rose-100">
+                حذف السجل
+            </button>
+        </form>
+    </div>
+@endsection

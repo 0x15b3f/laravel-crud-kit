@@ -1,0 +1,37 @@
+@extends('[[layout]]')
+
+@section('title', 'تعديل [[singularLabel]]')
+
+@section('content')
+    <div class="mx-auto max-w-3xl">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+            <h1 class="text-2xl font-extrabold text-slate-900">تعديل [[singularLabel]] #{{ $[[modelVariable]]->getKey() }}</h1>
+            <a href="{{ route('[[routeName]].index') }}" class="text-sm font-bold text-slate-500 transition hover:text-slate-800">رجوع للقائمة</a>
+        </div>
+
+        @if ($errors->any())
+            <div class="mt-6 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-bold text-rose-700">
+                فيه {{ $errors->count() }} خطأ في البيانات، راجع الحقول تحت.
+            </div>
+        @endif
+
+        <form method="POST" action="{{ route('[[routeName]].update', $[[modelVariable]]) }}"
+              class="mt-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+            @csrf
+            @method('PUT')
+
+            @include('[[viewPath]]._form')
+
+            <div class="mt-8 flex items-center gap-3">
+                <button type="submit"
+                        class="rounded-lg bg-indigo-600 px-6 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-indigo-500">
+                    حفظ التعديلات
+                </button>
+                <a href="{{ route('[[routeName]].show', $[[modelVariable]]) }}"
+                   class="rounded-lg border border-slate-300 px-6 py-2.5 text-sm font-bold text-slate-600 transition hover:bg-slate-50">
+                    إلغاء
+                </a>
+            </div>
+        </form>
+    </div>
+@endsection

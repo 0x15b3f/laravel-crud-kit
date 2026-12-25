@@ -1,0 +1,50 @@
+<?php
+
+namespace [[requestNamespace]];
+
+use Illuminate\Foundation\Http\FormRequest;
+
+class [[request]] extends FormRequest
+{
+    /**
+     * هل المستخدم مسموح له بالطلب.
+     */
+    public function authorize(): bool
+    {
+        return true;
+    }
+
+    /**
+     * @return array<string, array<int, string>>
+     */
+    public function rules(): array
+    {
+        return [
+[[[rules]]]
+        ];
+    }
+
+    /**
+     * الأسماء العربية للحقول في رسائل الخطأ.
+     *
+     * @return array<string, string>
+     */
+    public function attributes(): array
+    {
+        return [
+[[[attributes]]]
+        ];
+    }
+
+    /**
+     * رسائل الخطأ بالعربي.
+     *
+     * @return array<string, string>
+     */
+    public function messages(): array
+    {
+        return [
+[[[messages]]]
+        ];
+    }
+}
