@@ -1,0 +1,38 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    name: Build (PHP ${{ matrix.php }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['8.2', '8.3']
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+      - name: composer.json is valid
+        run: composer validate --no-check-publish
+      - name: Dependencies resolve
+        run: composer install --prefer-dist --no-interaction --no-progress
+      - name: Every PHP file parses
+        run: |
+          set -euo pipefail
+          find src config -name '*.php' -print0 | xargs -0 -n1 -P4 php -l
+      - name: Every stub and the layout are present
+        run: |
+          set -euo pipefail
+          for f in stubs/model.stub stubs/controller.stub stubs/request.stub stubs/migration.stub stubs/views/index.stub stubs/views/create.stub stubs/views/edit.stub stubs/views/show.stub stubs/views/_form.stub resources/views/layout.blade.php; do
+            test -s "$f" || { echo "missing or empty: $f"; exit 1; }
+          done
